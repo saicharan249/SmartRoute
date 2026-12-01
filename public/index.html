@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartRoute | Intelligent Navigation</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">S</span> SmartRoute</a>
+  <nav><button class="nav-btn active" data-page="planner">Route planner</button><button class="nav-btn" data-page="algorithms">DAA lab</button><button class="nav-btn" data-page="history">History</button></nav>
+  <div class="account"><span id="user-label">Demo mode</span><button id="auth-open" class="btn btn-outline">Login</button><button id="logout" class="btn btn-outline hidden">Logout</button></div>
+</header>
+<main>
+<section id="planner-page" class="page">
+  <div class="intro"><div><p class="eyebrow">SMART MOBILITY · ROUTE INTELLIGENCE</p><h1>Find a smarter way<br><span>to get there.</span></h1><p class="muted">Compare routes by estimated travel time, distance and simulated congestion.</p></div><div class="status-pill"><i></i> Routing services ready</div></div>
+  <div class="workspace">
+    <aside class="panel planner-panel">
+      <h2>Plan your journey</h2><p class="muted small">Search two places to compare driving routes.</p>
+      <label for="source">Starting point</label><div class="field"><span>●</span><input id="source" placeholder="e.g. Chennai Central"></div>
+      <label for="destination">Destination</label><div class="field"><span>◎</span><input id="destination" placeholder="e.g. Marina Beach, Chennai"></div>
+      <button id="find-route" class="btn btn-primary full">Find best routes <span>→</span></button>
+      <div class="demo-note">For a quick test, try <b>Chennai Central</b> to <b>Marina Beach, Chennai</b>.</div>
+      <div id="route-results"><div class="empty-state"><div class="empty-icon">↗</div><b>Your routes will appear here</b><p>Enter a start and destination to begin.</p></div></div>
+      <p class="fineprint">Traffic values in this student prototype are simulated, not live traffic observations.</p>
+    </aside>
+    <section class="map-panel"><div class="map-toolbar"><span><b>Route map</b><small id="map-caption">Waiting for a journey</small></span><button id="locate" class="btn btn-outline">◎ My location</button></div><div id="map"></div><div class="map-legend"><span><i class="legend-fast"></i> Recommended</span><span><i class="legend-alt"></i> Alternatives</span></div></section>
+  </div>
+  <div class="feature-row"><article class="feature-card"><span>01 / ROUTING</span><h3>Alternative paths</h3><p>Compare available road routes before choosing a journey.</p></article><article class="feature-card"><span>02 / TRAFFIC MODEL</span><h3>Congestion-aware</h3><p>Apply a transparent demo traffic factor to route estimates.</p></article><article class="feature-card"><span>03 / ALGORITHMS</span><h3>DAA comparison</h3><p>Explore how classic algorithms solve route problems.</p></article></div>
+</section>
+<section id="algorithms-page" class="page hidden">
+  <div class="page-heading"><p class="eyebrow">DESIGN & ANALYSIS OF ALGORITHMS</p><h1>Algorithm <span>laboratory.</span></h1><p class="muted">Run the four approaches on a sample weighted road network. The lab uses a fixed graph so results are repeatable.</p></div>
+  <div class="algorithm-actions"><button id="run-algorithms" class="btn btn-primary">Run comparison</button><span id="algo-status" class="muted small">Ready to run</span></div>
+  <div id="algorithm-results" class="algo-grid"></div>
+  <div class="panel explanation"><h2>How to interpret the results</h2><p><b>Brute force:</b> enumerates simple paths and is practical only for small graphs.</p><p><b>Divide and conquer:</b> solves subproblems on a partitioned graph; this demo partitions the network into zones and combines boundary paths. Arbitrary graph partitioning does not guarantee a globally optimal result unless boundary information is preserved.</p><p><b>Dynamic programming:</b> Floyd–Warshall computes shortest paths between every pair of vertices in O(V³) time and O(V²) space.</p><p><b>Greedy:</b> Dijkstra finds a shortest path from one source when all edge weights are non-negative.</p><p class="fineprint">Algorithm timings are measured locally and are illustrative; they vary by device and graph size.</p></div>
+</section>
+<section id="history-page" class="page hidden">
+  <div class="page-heading"><p class="eyebrow">YOUR JOURNEYS</p><h1>Route <span>history.</span></h1><p class="muted">Journeys saved from this browser or your signed-in account.</p></div>
+  <div class="panel"><div class="history-head"><h2>Recent searches</h2><button id="refresh-history" class="btn btn-outline">Refresh</button></div><div id="history-list" class="history-list"><p class="muted">No saved journeys yet.</p></div></div>
+</section>
+</main>
+<div id="auth-modal" class="modal hidden"><div class="modal-card"><button id="auth-close" class="modal-close">×</button><p class="eyebrow">WELCOME TO SMARTrOUTE</p><h2 id="auth-title">Login</h2><form id="auth-form"><div id="name-wrap" class="hidden"><label>Name</label><input id="auth-name" autocomplete="name"></div><label>Email</label><input id="auth-email" type="email" required autocomplete="email"><label>Password</label><input id="auth-password" type="password" required minlength="8" autocomplete="current-password"><button class="btn btn-primary full" type="submit" id="auth-submit">Login</button></form><p id="auth-message" class="small"></p><button id="auth-switch" class="text-btn">Create an account</button><p class="fineprint">You can use the route planner without creating an account. Login is needed to sync history to MongoDB.</p></div></div>
+<footer>SmartRoute · Student DAA project · Maps © OpenStreetMap contributors</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/js/app.js"></script>
+</body></html>
